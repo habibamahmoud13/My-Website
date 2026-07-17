@@ -1,0 +1,507 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #0B1120;
+    color: #fff;
+    overflow-x: hidden;
+    position: relative;
+}
+
+.particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    background: url('path/to/your/animated-background.gif') center/cover no-repeat;
+}
+
+header {
+    position: fixed;
+    width: 100%;
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+}
+
+.navbar li {
+    margin-left: 2rem;
+}
+
+.navbar a {
+    color: #3B82F6;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.navbar a:hover {
+    color: #fff;
+    text-shadow: 0 0 10px #3B82F6;
+}
+
+.hero {
+    position: relative;
+
+
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    text-align: center;
+    overflow: hidden;
+}
+
+.hero-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.5), rgba(93, 28, 188, 0.5));
+    z-index: -1;
+    animation: move 20s linear infinite;
+}
+
+@keyframes move {
+    0% {
+        background-position: 0% 0%;
+    }
+
+    100% {
+        background-position: 100% 100%;
+    }
+}
+
+.profile-img {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    object-fit: cover;
+    transition: .5s;
+    margin-bottom: 10px;
+    margin-top: 50px;
+}
+
+.profile-img:hover {
+    transform: scale(1.07);
+    box-shadow: 0 0 50px #3B82F6;
+}
+
+h1,
+h2 {
+    animation: fadeIn 1.5s ease forwards;
+}
+
+h2 {
+    margin: 20px;
+    margin-bottom: 10px;
+}
+
+.btn {
+    background-color: #3B82F6;
+    color: white;
+    padding: 10px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+
+
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-top: 25px;
+
+}
+
+
+
+.btn:before {
+
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 150%;
+    /* قللنا الحجم من 300% */
+    height: 150%;
+    /* قللنا الحجم من 300% */
+    background: rgba(255, 255, 255, 0.15);
+    /* قللنا الشفافية شوية عشان يبقى هادي */
+    border-radius: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    /* بيبدأ من الصفر وهو مخفي */
+    transition: transform 0.5s ease;
+    z-index: 1;
+}
+
+
+.btn:hover:before {
+    transform: translate(-50%, -50%) scale(1);
+    /* بيكبر لحد حجم الزرار بالظبط */
+}
+
+
+.btn:hover {
+    color: #fff;
+    box-shadow: 0 0 5px rgba(59, 130, 246, 0.5);
+}
+
+section {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+/* تنسيق قسم السكيلز بالكامل */
+.skills-section {
+    padding: 60px 0;
+    overflow: hidden;
+    /* عشان يمنع ظهور شريط التمرير الأفقي في الصفحة */
+}
+
+.skills-title {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* حاوية الشريط المتحرك */
+.marquee-container {
+    display: flex;
+    overflow: hidden;
+    width: 100%;
+    user-select: none;
+    background-color: rgba(255, 255, 255, 0.05);
+    /* خلفية خفيفة مميزة */
+    padding: 20px 0;
+}
+
+/* المحتوى المتحرك */
+.marquee-content {
+    display: flex;
+    gap: 40px;
+    /* المسافة بين كل مهارة والتانية */
+    white-space: nowrap;
+    animation: scroll-marquee 20s linear infinite;
+    /* سرعة الحركة 20 ثانية */
+}
+
+/* تنسيق الكلمات نفسها داخل الشريط */
+.marquee-content span {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #ffffff;
+    /* تقدري تغيري اللون حسب ذوقك */
+    display: flex;
+    align-items: center;
+}
+
+/* إضافة فاصل بصري خفيف بين الكلمات */
+.marquee-content span::after {
+    content: "•";
+    margin-left: 40px;
+    color: #38bdf8;
+    /* لون النقطة الفاصلة - مثلاً لبني يتماشى مع خلفية موقعك */
+}
+
+/* أنيميشن الحركة من اليمين لليسار */
+@keyframes scroll-marquee {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+        /* بيتحرك لنص المسافة عشان التكرار بيكمل الباقي بسلاسة */
+    }
+}
+
+/* لو المستخدم حرك الماوس فوق الشريط يقف مؤقتاً عشان يقرأ براحته */
+.marquee-container:hover .marquee-content {
+    animation-play-state: paused;
+}
+
+/* تنسيق سيكشن الجرافيك */
+.graphic-section {
+    padding: 80px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    color: #fff;
+}
+
+/* شبكة الكروت */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+/* تصميم الكارد الفردي */
+.category-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    overflow: hidden;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+        box-shadow 0.4s ease,
+        border-color 0.4s ease;
+}
+
+/* حماية الصورة والتحكم بأبعادها */
+.card-image-wrapper {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    background-color: #111;
+    /* خلفية مؤقتة */
+}
+
+.card-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+/* منطقة النصوص داخل الكارد */
+.card-info {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.card-info h3 {
+    font-size: 1.25rem;
+    color: #fff;
+    margin: 0 0 10px 0;
+    font-weight: 600;
+}
+
+.card-info p {
+    font-size: 0.9rem;
+    color: #b3b3b3;
+    margin: 0 0 20px 0;
+    line-height: 1.4;
+    flex-grow: 1;
+}
+
+/* زر العرض الداخلي */
+.view-all-btn {
+    font-size: 0.9rem;
+    color: #38bdf8;
+    /* لبني ماتشينج مع موقعك */
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+/* 🔥 تأثيرات الهوفر الجميلة */
+.category-card:hover {
+    transform: translateY(-8px);
+    /* الكارت يترفع لفوق شوية */
+    border-color: rgba(56, 189, 248, 0.4);
+    /* يغير لون الحواف بلون الهوية اللبني */
+    box-shadow: 0 12px 30px rgba(56, 189, 248, 0.1);
+    /* ضوء خفيف تحت الكارت */
+}
+
+.category-card:hover .card-image-wrapper img {
+    transform: scale(1.08);
+    /* زووم بسيط للصورة لجذب العين */
+}
+
+.category-card:hover .view-all-btn {
+    color: #0ea5e9;
+    /* اللون اللبني ينور أكتر */
+}
+
+.project-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.project-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(59, 130, 246, 0.5);
+}
+
+.timeline {
+    position: relative;
+}
+
+.timeline-item {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    border-radius: 10px;
+    margin: 20px auto;
+    padding: 20px;
+    width: 90%;
+}
+
+.statistics {
+    display: flex;
+    justify-content: space-around;
+}
+
+.counter {
+    font-size: 2rem;
+}
+
+/* تنسيق سيكشن التواصل */
+.contact-section {
+    padding: 60px 20px;
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.contact-subtitle {
+    color: #94a3b8;
+    margin-bottom: 30px;
+    font-size: 1rem;
+}
+
+/* حاوية المستطيلات الصغيرة (Flex Layout) */
+.contact-links-inline {
+    display: flex;
+    flex-wrap: wrap;
+    /* عشان ينزلوا تحت بعض لو مساحة الشاشة صغرت */
+    justify-content: center;
+    gap: 15px;
+    /* المسافة بين المستطيلات */
+}
+
+/* ستايل المستطيل الصغير (Chip) */
+.contact-chip {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 30px;
+    /* حواف دائرية بالكامل لشكل الـ Chip العصري */
+    padding: 10px 24px;
+    /* حجم صغير ومناسب كـ مستطيل */
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    /* المسافة بين الأيقونة والكتابة */
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        background-color 0.3s ease;
+}
+
+.chip-icon {
+    font-size: 1.2rem;
+}
+
+.chip-text {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #fff;
+}
+
+/* 🔥 تأثيرات الهوفر الملونة لكل منصة بنفس الروح */
+.contact-chip:hover {
+    transform: translateY(-3px);
+    /* رفعة خفيفة جداً */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* هوفر لينكد إن */
+.contact-chip.linkedin:hover {
+    border-color: #0077b5;
+    background: rgba(0, 119, 181, 0.1);
+}
+
+/* هوفر بيهانس */
+.contact-chip.behance:hover {
+    border-color: #0057ff;
+    background: rgba(0, 87, 255, 0.1);
+}
+
+/* هوفر جيتهاب */
+.contact-chip.github:hover {
+    border-color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* هوفر الإيميل */
+.contact-chip.email:hover {
+    border-color: #38bdf8;
+    background: rgba(56, 189, 248, 0.1);
+}
+
+/* هوفر الواتساب الأخضر */
+.contact-chip.whatsapp:hover {
+    border-color: #25d366;
+    background: rgba(37, 211, 102, 0.1);
+}
+
+footer {
+    background: rgba(0, 0, 0, 0.8);
+    text-align: center;
+    padding: 10px;
+    position: relative;
+}
+
+
+#loading-screen {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    z-index: 1000;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

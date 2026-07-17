@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logo Designs - Habiba Mahmoud</title>
+    <link rel="stylesheet" href="CSS1.css"> <!-- نفس ملف الاستايل بتاعك عشان التناسق -->
+    <style>
+        /* استايلات مخصصة فقط لصفحة الجاليري */
+        .gallery-body {
+            background-color: #0f172a;
+            /* لون خلفية داكن ومريح للعين */
+            color: #fff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .gallery-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* أزرار التنقل والرجوع */
+        .back-nav {
+            margin-bottom: 30px;
+        }
+
+        .back-btn {
+            color: #38bdf8;
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.3s ease;
+        }
+
+        .back-btn:hover {
+            color: #0ea5e9;
+        }
+
+        /* رأس الصفحة */
+        .gallery-header {
+            margin-bottom: 50px;
+        }
+
+        .gallery-header h1 {
+            font-size: 2.5rem;
+            margin: 0 0 10px 0;
+        }
+
+        .gallery-header p {
+            color: #94a3b8;
+            font-size: 1.1rem;
+            margin: 0;
+        }
+
+        /* شبكة عرض الصور */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        /* كارت الصورة الفردي */
+        .gallery-item {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            aspect-ratio: 1 / 1;
+            /* بيخلي الصور تترص في مربعات متناسقة */
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* طبقة التأثير عند الهوفر (Overlay) */
+        .item-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.9) 0%, rgba(15, 23, 42, 0.2) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 20px;
+            box-sizing: border-box;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .item-overlay h3 {
+            margin: 0 0 5px 0;
+            font-size: 1.2rem;
+            transform: translateY(20px);
+            transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .item-overlay p {
+            margin: 0;
+            color: #94a3b8;
+            font-size: 0.9rem;
+            transform: translateY(20px);
+            transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1) 0.05s;
+        }
+
+        /* تأثيرات الحركة عند تمرير الماوس */
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item:hover .item-overlay {
+            opacity: 1;
+        }
+
+        .gallery-item:hover .item-overlay h3,
+        .gallery-item:hover .item-overlay p {
+            transform: translateY(0);
+        }
+
+        /* -----------------------------
+       النافذة المنبثقة لعرض الصورة (Lightbox)
+       ----------------------------- */
+        .lightbox {
+            display: none;
+            /* مخفي بشكل افتراضي */
+            position: fixed;
+            z-index: 9999;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(15, 23, 42, 0.95);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox-img {
+            max-width: 90%;
+            max-height: 85%;
+            border-radius: 8px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .lightbox.active .lightbox-img {
+            transform: scale(1);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: #fff;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            user-select: none;
+            transition: color 0.3s ease;
+        }
+
+        .lightbox-close:hover {
+            color: #38bdf8;
+        }
+    </style>
+</head>
+
+<body class="gallery-body">
+    <div class="gallery-container">
+
+        <!-- زر العودة للصفحة الرئيسية -->
+        <nav class="back-nav">
+            <a href="HTML1.HTML" class="back-btn">← Back to Portfolio</a>
+        </nav>
+
+        <!-- الهيدر الخاص بالفئة -->
+        <header class="gallery-header">
+            <h1>Logo Design & Branding</h1>
+            <p>A collection of visual identities, marks, and custom typographies crafted with strategy.</p>
+        </header>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+
+        <!-- شبكة الصور (ضيفي صورك هنا) -->
+        <div class="gallery-grid">
+
+            <!-- الصورة الأولى -->
+            <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="1.png" alt="Logo Design 1">
+                <div class="item-overlay">
+                    <h3>Campaign ICPC MNU</h3>
+                </div>
+            </div>
+
+            <!-- الصورة الثانية -->
+            <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="2.jpg" alt="Logo Design 2">
+                <div class="item-overlay">
+                    <h3>Game Logo</h3>
+
+                </div>
+            </div>
+
+            <!-- الصورة الثالثة -->
+            <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="3.jpg" alt="Logo Design 3">
+                <div class="item-overlay">
+                    <h3>Gen Z Team</h3>
+
+                </div>
+            </div>
+
+            <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="4.png" alt="Logo Design 3">
+                <div class="item-overlay">
+                    <h3>Brand Logo</h3>
+
+                </div>
+            </div>
+
+            <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="5.png" alt="Logo Design 3">
+                <div class="item-overlay">
+                    <h3>StartUp Logo</h3>
+
+                </div>
+            </div>
+
+            <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="6.png" alt="Logo Design 3">
+                <div class="item-overlay">
+                    <h3>Game Logo2</h3>
+
+                </div>
+            </div>
+
+            <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="6 (2).png" alt="Logo Design 3">
+                <div class="item-overlay">
+                    <h3>Brand Logo</h3>
+                    < </div>
+                </div>
+
+                <div class="gallery-item" onclick="openLightbox(this)">
+                    <img src="7.png" alt="Logo Design 3">
+                    <div class="item-overlay">
+                        <h3>Game Logo3</h3>
+
+                    </div>
+                </div>
+
+            </div>
+
+
+
+            <!-- تقدري تضيفي أي عدد من الصور بنفس الهيكل ده علطول -->
+
+
+
+
+            <!-- حاوية الـ Lightbox (بتشتغل بالـ JS لما تضغطي ع الصور) -->
+            <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+                <span class="lightbox-close">&times;</span>
+                <img id="lightbox-img" class="lightbox-img" src="" alt="Enlarged View">
+            </div>
+
+            <!-- كود الجافا سكريبت لتشغيل الـ Lightbox التفاعلي -->
+            <script>
+                const lightbox = document.getElementById('lightbox');
+                const lightboxImg = document.getElementById('lightbox-img');
+
+                function openLightbox(element) {
+                    const imgSrc = element.querySelector('img').src;
+                    lightboxImg.src = imgSrc;
+                    lightbox.classList.add('active');
+                }
+
+                function closeLightbox() {
+                    lightbox.classList.remove('active');
+                }
+
+                // إغلاق النافذة بزر Esc من الكيبورد لسهولة الاستخدام
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') closeLightbox();
+                });
+            </script>
+
+</body>
+
+</html>
